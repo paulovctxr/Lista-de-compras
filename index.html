@@ -7,6 +7,19 @@
   <title>Lista de compras</title>
 </head>
 <body>
-  
+  <main class="container">
+    <a class="back-link" href="#"><span aria-hidden="true">←</span>Voltar</a>
+    <h1>Compras da semana</h1>
+    <section class="card">
+      <div class="input-group">
+        <input id="itemInput" type="text" placeholder="Adicione um novo item" autocomplete="off">
+        <button id="addButton" type="button">Adicionar item</button>
+      </div>
+
+      <ul id="shoppingList" class="shopping-list" aria-live="polite"></ul>
+    </section>
+  </main>
+
+  <script src="app.js"></script>
 </body>
 </html>
