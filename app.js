@@ -1,9 +1,12 @@
 const input = document.getElementById('itemInput');
 const addButton = document.getElementById('addButton');
 const shoppingList = document.getElementById('shoppingList');
+const feedbackMessage = document.getElementById('feedbackMessage');
+const feedbackText = document.getElementById('feedbackText');
 
 const STORAGE_KEY = 'shopping-list-items';
 let items = loadItems();
+let feedbackTimeoutId;
 
 renderItems();
 
@@ -48,9 +51,14 @@ function toggleItem(itemId) {
 }
 
 function removeItem(itemId) {
+  const removedItem = items.find((item) => item.id === itemId);
   items = items.filter((item) => item.id !== itemId);
   saveItems();
   renderItems();
+
+  if (removedItem) {
+    showFeedback(`O item "${removedItem.name}" foi removido da lista.`);
+  }
 }
 
 function renderItems() {
@@ -60,27 +68,29 @@ function renderItems() {
     const listItem = document.createElement('li');
     listItem.className = `shopping-item${item.done ? ' done' : ''}`;
 
+    const itemMain = document.createElement('div');
+    itemMain.className = 'item-main';
+
+    const checkbox = document.createElement('input');
+    checkbox.className = 'item-checkbox';
+    checkbox.type = 'checkbox';
+    checkbox.checked = item.done;
+    checkbox.setAttribute('aria-label', `Marcar ${item.name} como comprado`);
+    checkbox.addEventListener('change', () => toggleItem(item.id));
+
     const name = document.createElement('p');
     name.className = 'item-name';
     name.textContent = item.name;
 
-    const actions = document.createElement('div');
-    actions.className = 'item-actions';
-
-    const toggleButton = document.createElement('button');
-    toggleButton.className = 'toggle-btn';
-    toggleButton.type = 'button';
-    toggleButton.textContent = item.done ? 'Desfazer' : 'Comprado';
-    toggleButton.addEventListener('click', () => toggleItem(item.id));
-
     const removeButton = document.createElement('button');
     removeButton.className = 'remove-btn';
     removeButton.type = 'button';
-    removeButton.textContent = 'Remover';
+    removeButton.setAttribute('aria-label', `Remover ${item.name}`);
+    removeButton.innerHTML = '<img class="remove-icon" src="img/Frame.png" alt="" aria-hidden="true">';
     removeButton.addEventListener('click', () => removeItem(item.id));
 
-    actions.append(toggleButton, removeButton);
-    listItem.append(name, actions);
+    itemMain.append(checkbox, name);
+    listItem.append(itemMain, removeButton);
     shoppingList.appendChild(listItem);
   });
 }
@@ -101,4 +111,15 @@ function loadItems() {
   } catch {
     return [];
   }
+}
+
+function showFeedback(message) {
+  feedbackText.textContent = message;
+  feedbackMessage.classList.add('show');
+
+  clearTimeout(feedbackTimeoutId);
+  feedbackTimeoutId = setTimeout(() => {
+    feedbackMessage.classList.remove('show');
+    feedbackText.textContent = '';
+  }, 2500);
 }

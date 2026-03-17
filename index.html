@@ -3,6 +3,9 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css">
   <title>Lista de compras</title>
 </head>
@@ -17,6 +20,15 @@
       </div>
 
       <ul id="shoppingList" class="shopping-list" aria-live="polite"></ul>
+      <p id="feedbackMessage" class="feedback-message" aria-live="assertive">
+        <img
+          class="feedback-icon"
+          src="img/Icon.png"
+          alt=""
+          aria-hidden="true"
+        >
+        <span id="feedbackText"></span>
+      </p>
     </section>
   </main>
 
